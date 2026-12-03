@@ -21,11 +21,12 @@ jobs:
 
       - name: Sign APK with v2/v3 signature
         run: |
-          BUILD_TOOLS=$(ls -d /opt/android/build-tools/* | tail -n 1)
+          ZIPALIGN=$(find / -name "zipalign" 2>/dev/null | head -n 1)
+          APKSIGNER=$(find / -name "apksigner" 2>/dev/null | head -n 1)
           RAW_APK=$(ls build/arm64-v8a/app/android/bin/*debug.apk | head -n 1)
           keytool -genkey -v -keystore /tmp/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          $BUILD_TOOLS/zipalign -p -f 4 "$RAW_APK" build/arm64-v8a/app/android/bin/RTABMap-aligned.apk
-          $BUILD_TOOLS/apksigner sign --ks /tmp/debug.keystore --ks-pass pass:android --key-pass pass:android --out build/arm64-v8a/app/android/bin/RTABMap-Gauss-signed.apk build/arm64-v8a/app/android/bin/RTABMap-aligned.apk
+          "$ZIPALIGN" -p -f 4 "$RAW_APK" build/arm64-v8a/app/android/bin/RTABMap-aligned.apk
+          "$APKSIGNER" sign --ks /tmp/debug.keystore --ks-pass pass:android --key-pass pass:android --out build/arm64-v8a/app/android/bin/RTABMap-Gauss-signed.apk build/arm64-v8a/app/android/bin/RTABMap-aligned.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
