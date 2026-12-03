@@ -95,6 +95,7 @@ import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.SeekBar.OnSeekBarChangeListener;
 import android.widget.Toast;
+import android.widget.TextView;
 import android.widget.ToggleButton;
 
 import com.google.ar.core.ArCoreApk;
@@ -205,6 +206,9 @@ public class RTABMapActivity extends FragmentActivity implements OnClickListener
 	private Button mButtonNewScan;
 	private SeekBar mSeekBarOrthoCut;
 	private SeekBar mSeekBarGrid;
+    private ToggleButton mButtonGaussToggle;
+	private TextView mTextGaussStats;
+	private GaussSubterraneanFilter mGaussFilter = new GaussSubterraneanFilter();
 
 	private String mOpenedDatabasePath = "";
 	private String mWorkingDirectory = "";
@@ -361,6 +365,11 @@ public class RTABMapActivity extends FragmentActivity implements OnClickListener
 		mButtonShareOnSketchfab.setOnClickListener(this);
 		mButtonLibrary.setOnClickListener(this);
 		mButtonNewScan.setOnClickListener(this);
+		mButtonGaussToggle = (ToggleButton)findViewById(R.id.gauss_toggle_button);
+		mTextGaussStats = (TextView)findViewById(R.id.gauss_stats_text);
+		mButtonGaussToggle.setOnClickListener(this);
+		mButtonGaussToggle.setChecked(false);
+
 		mButtonLighting.setChecked(false);
 		mButtonLighting.setVisibility(View.INVISIBLE);
 		mButtonWireframe.setChecked(false);
@@ -1489,6 +1498,19 @@ public class RTABMapActivity extends FragmentActivity implements OnClickListener
 		case R.id.wireframe_button:
 			RTABMapLib.setWireframe(nativeApplication, mButtonWireframe.isChecked());
 			break;
+				case R.id.gauss_toggle_button:
+			boolean isGaussOn = mButtonGaussToggle.isChecked();
+			mGaussFilter.setEnabled(isGaussOn);
+			int pts = (nativeApplication != 0) ? RTABMapLib.getTotalPoints(nativeApplication) : 0;
+			int nodes = (nativeApplication != 0) ? RTABMapLib.getTotalNodes(nativeApplication) : 0;
+			mGaussFilter.applyToNativeEngine(nativeApplication, pts, nodes);
+			if (mTextGaussStats != null) {
+				mTextGaussStats.setText(mGaussFilter.getFormattedHudStats(pts));
+			}
+			mButtonGaussToggle.setBackgroundColor(isGaussOn ? 0xCC1B5E20 : 0xCCB71C1C);
+			Toast.makeText(this, isGaussOn ? "Gauss 3σ Filter: ZAPNUTÝ (PO)" : "Gauss 3σ Filter: VYPNUTÝ (PRED)", Toast.LENGTH_SHORT).show();
+			break;
+		
 		case R.id.close_visualization_button:
 			closeVisualization();
 			RTABMapLib.postExportation(nativeApplication, false);
