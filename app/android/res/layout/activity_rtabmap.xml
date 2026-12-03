@@ -100,7 +100,6 @@
         android:text="@string/camera_button"
         android:spinnerMode="dropdown"/>
 
-
     <Button
         android:id="@+id/button_shareToSketchfab"
         android:layout_width="wrap_content"
@@ -165,6 +164,38 @@
         android:layout_below="@+id/button_library"
         android:layout_marginTop="20dp"
         android:text="@string/new_scan" />
+
+    <!-- AMAVET GAUSSOV PREPÍNAČ PRED / PO -->
+    <ToggleButton
+        android:id="@+id/gauss_toggle_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="65dp"
+        android:background="#CC1B5E20"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textOff="GAUSS: PRED (OFF)"
+        android:textOn="GAUSS: PO (ON)"
+        android:checked="false" />
+
+    <TextView
+        android:id="@+id/gauss_stats_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignLeft="@+id/gauss_toggle_button"
+        android:layout_below="@+id/gauss_toggle_button"
+        android:layout_marginTop="4dp"
+        android:background="#AA000000"
+        android:padding="6dp"
+        android:text="Režim PRED: Surové dáta (bez 3σ filtra)"
+        android:textColor="#00FF99"
+        android:textSize="11sp"
+        android:fontFamily="monospace" />
 
 </RelativeLayout>        
 </RelativeLayout>
