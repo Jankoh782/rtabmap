@@ -367,8 +367,11 @@ public class RTABMapActivity extends FragmentActivity implements OnClickListener
 		mButtonNewScan.setOnClickListener(this);
 		mButtonGaussToggle = (ToggleButton)findViewById(R.id.gauss_toggle_button);
 		mTextGaussStats = (TextView)findViewById(R.id.gauss_stats_text);
-		mButtonGaussToggle.setOnClickListener(this);
-		mButtonGaussToggle.setChecked(false);
+		if (mButtonGaussToggle != null) {
+			mButtonGaussToggle.setOnClickListener(this);
+			mButtonGaussToggle.setChecked(false);
+		}
+
 
 		mButtonLighting.setChecked(false);
 		mButtonLighting.setVisibility(View.INVISIBLE);
